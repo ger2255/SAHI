@@ -9,8 +9,8 @@ export function SchoolLogo({ className = 'school-brand-logo' }: { className?: st
     <img
       className={className}
       src={LOGO_URL}
-      width={1396}
-      height={494}
+      width={628}
+      height={163}
       alt={L('לוגו בית הספר בן-גוריון, בית ספר למנהיגות צעירה', 'Ben-Gurion School logo, a school for young leadership')}
     />
   );

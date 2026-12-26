@@ -1861,7 +1861,7 @@ html[data-motion='reduced'] *::after {
 .school-brand-logo {
   height: 46px;
   width: auto;
-  aspect-ratio: 1396 / 494;
+  aspect-ratio: 628 / 163;
   object-fit: contain;
   border-radius: 6px;
   background: #fffdf4;
@@ -1946,8 +1946,13 @@ html[data-motion='reduced'] *::after {
     padding-inline: 8px;
     font-size: 0.9rem;
   }
+  /* Fill the space the header buttons leave, down to 320px screens. */
   .school-brand-logo {
-    height: 34px;
+    width: min(150px, calc(100vw - 236px));
+    height: auto;
+  }
+  .brand-text {
+    display: none;
   }
   .topbar {
     gap: 6px;

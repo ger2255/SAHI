@@ -13,9 +13,9 @@ async function branded(page: Page) {
   const logo = page.getByAltText(/לוגו בית הספר/).first();
   await expect(logo).toBeVisible();
   // Loaded, and shown in its original proportions.
-  await expect.poll(() => logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1396);
+  await expect.poll(() => logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(628);
   const box = (await logo.boundingBox())!;
-  expect(box.width / box.height).toBeCloseTo(1396 / 494, 1);
+  expect(box.width / box.height).toBeCloseTo(628 / 163, 1);
 }
 
 async function startMission(page: Page, track = /חוקרים צעירים/) {
