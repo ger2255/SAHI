@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { earnedFor, evidenceSelectionScore, gradeFor, timeBonus, BASE_POINTS, computeBreakdown, maxScore } from '../../src/scoring/score';
-import { scenarios } from '../../src/scenarios';
+import { SCENARIO_EDITIONS, getScenario, scenarios } from '../../src/scenarios';
 import type { Task, CaseSession } from '../../src/game/types';
-import { newlyUnlocked } from '../../src/scoring/achievements';
+import { ACHIEVEMENTS, newlyUnlocked } from '../../src/scoring/achievements';
 import { rankFor, leaderboard } from '../../src/scoring/rank';
 import { freshSave } from '../../src/storage/save';
 
-const tokyo = scenarios().find((s) => s.id === 'tokyo-photo')!;
+const tokyo = SCENARIO_EDITIONS.he.find((s) => s.id === 'tokyo-photo')!;
 const idTask = tokyo.tasks.find((t) => t.score === 'identification') as Task;
 
 describe('task scoring', () => {
@@ -74,6 +74,17 @@ describe('final report', () => {
   });
 });
 
+describe('disabled cases', () => {
+  it('hides DD-2041 and DD-2044 and their achievement, and keeps the rest reachable', () => {
+    expect(scenarios().map((s) => s.caseNumber)).toEqual(['BG-1948', 'DD-2042', 'DD-2043', 'DD-2045']);
+    expect(getScenario('tokyo-photo')).toBeUndefined();
+    expect(ACHIEVEMENTS().some((a) => a.id === 'forensics')).toBe(false);
+    // Eagle Eye needs 15 photo details, so the playable cases must still contain that many.
+    const details = scenarios().flatMap((s) => s.evidence).reduce((n, e) => n + (e.hotspots?.length ?? 0), 0);
+    expect(details).toBeGreaterThanOrEqual(15);
+  });
+});
+
 describe('achievements and rank', () => {
   it('starts as a trainee with nothing unlocked', () => {
     const s = freshSave();
@@ -99,7 +110,7 @@ describe('achievements and rank', () => {
       };
     }
     const got = newlyUnlocked(s);
-    for (const id of ['recruit', 'first-case', 'forensics', 'all-cases', 'gold-any', 'gold-all', 'no-hints', 'flawless', 'speed', 'replay', 'time-traveller', 'young-leader']) expect(got).toContain(id);
+    for (const id of ['recruit', 'first-case', 'all-cases', 'gold-any', 'gold-all', 'no-hints', 'flawless', 'speed', 'replay', 'time-traveller', 'young-leader']) expect(got).toContain(id);
     expect(rankFor(s).id).toBe('gold');
     expect(leaderboard(s)[0].you).toBe(true);
   });

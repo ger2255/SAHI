@@ -318,7 +318,7 @@ export function Stats() {
               <span>{L('ניקוד כולל', 'Total score')}</span>
             </div>
             <div className="stat">
-              <b>{Object.keys(save.results).length}/{scenarios().length}</b>
+              <b>{scenarios().filter((c) => save.results[c.id]).length}/{scenarios().length}</b>
               <span>{L('תיקים שנסגרו', 'Cases closed')}</span>
             </div>
             <div className="stat">

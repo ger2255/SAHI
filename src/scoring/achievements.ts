@@ -1,5 +1,5 @@
 import type { Continent, SaveData } from '../game/types';
-import { scenarios } from '../scenarios';
+import { isEnabled, scenarios } from '../scenarios';
 import { L } from '../i18n';
 
 export interface Achievement {
@@ -16,7 +16,8 @@ const ALL_CONTINENTS: Continent[] = ['Europe', 'Asia', 'Africa', 'North America'
 export const ACHIEVEMENTS = (): Achievement[] => ([
   { id: 'recruit', title: L('מגויס ללשכה', 'Bureau Recruit'), description: L('סיימו את מדריך האימון.', 'Finish the training tutorial.'), icon: 'graduation', test: (s) => s.tutorialDone },
   { id: 'first-case', title: L('התיק הראשון נסגר', 'First Case Closed'), description: L('השלימו חקירה כלשהי.', 'Complete any investigation.'), icon: 'folder-check', test: (s) => results(s).length >= 1 },
-  { id: 'forensics', title: L('מומחה מטא-דאטה', 'Metadata Specialist'), description: L('השלימו את שני תיקי הזיהוי הפורנזי הדיגיטלי.', 'Complete both digital forensics cases.'), icon: 'scan', test: (s) => !!s.results['tokyo-photo'] && !!s.results['digital-identity'] },
+  // Only on offer while both of its cases can be played.
+  ...(!isEnabled('tokyo-photo') || !isEnabled('digital-identity') ? [] : [{ id: 'forensics', title: L('מומחה מטא-דאטה', 'Metadata Specialist'), description: L('השלימו את שני תיקי הזיהוי הפורנזי הדיגיטלי.', 'Complete both digital forensics cases.'), icon: 'scan', test: (s: SaveData) => !!s.results['tokyo-photo'] && !!s.results['digital-identity'] } satisfies Achievement]),
   { id: 'all-cases', title: L('חוקר גלובלי', 'Global Investigator'), description: L('השלימו את כל החקירות.', 'Complete every investigation.'), icon: 'globe', test: (s) => scenarios().every((sc) => s.results[sc.id]) },
   { id: 'time-traveller', title: L('נוסעים בזמן', 'Time Traveller'), description: L('השלימו את המסע הדיגיטלי להקמת מדינת ישראל.', 'Complete the digital journey to the founding of the State of Israel.'), icon: 'star', test: (s) => (s.results['ben-gurion-digital-mission']?.bestGrade ?? 'none') !== 'none' },
   { id: 'young-leader', title: L('מנהיגות צעירה', 'Young Leader'), description: L('השיגו ציון זהב במסע הדיגיטלי.', 'Earn a Gold grade on the digital journey.'), icon: 'rocket', test: (s) => s.results['ben-gurion-digital-mission']?.bestGrade === 'gold' },

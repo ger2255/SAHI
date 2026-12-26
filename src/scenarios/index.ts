@@ -6,12 +6,23 @@ import * as en from './en';
 const HE: Scenario[] = [he.benGurionMission, he.tokyoPhoto, he.pragueRoute, he.andesExpedition, he.digitalIdentity, he.worldHeritage];
 const EN: Scenario[] = [en.benGurionMission, en.tokyoPhoto, en.pragueRoute, en.andesExpedition, en.digitalIdentity, en.worldHeritage];
 
-/** Both language editions, for tests. They share ids, tasks and answers. */
+/** Cases hidden from the game. Remove an id to bring its case back; saved results are kept meanwhile. */
+const DISABLED: ReadonlySet<string> = new Set([
+  'tokyo-photo', // DD-2041
+  'digital-identity', // DD-2044
+]);
+
+export const isEnabled = (id: string): boolean => !DISABLED.has(id);
+
+const HE_ENABLED = HE.filter((s) => isEnabled(s.id));
+const EN_ENABLED = EN.filter((s) => isEnabled(s.id));
+
+/** Both language editions including disabled cases, for tests. They share ids, tasks and answers. */
 export const SCENARIO_EDITIONS = { he: HE, en: EN } as const;
 
-/** Registry of investigations in the active language. To add a case, write it in he/ and en/ and add it here. */
+/** Playable investigations in the active language. To add a case, write it in he/ and en/ and add it here. */
 export function scenarios(): Scenario[] {
-  return L(HE, EN);
+  return L(HE_ENABLED, EN_ENABLED);
 }
 
 const levelCache = new WeakMap<Scenario, Map<LevelId, Scenario>>();

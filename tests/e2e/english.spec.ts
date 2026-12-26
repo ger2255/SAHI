@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { SCENARIO_EDITIONS } from '../../src/scenarios';
+import { SCENARIO_EDITIONS, isEnabled } from '../../src/scenarios';
 import { maxScore } from '../../src/scoring/score';
 import { newPlayer, noHorizontalOverflow, openModule, playCase, setTestLang, solveTask } from './helpers';
 
@@ -61,7 +61,7 @@ test.describe('language toggle', () => {
 test.describe('English edition', () => {
   test.beforeEach(() => setTestLang('en'));
 
-  for (const s of SCENARIO_EDITIONS.en) {
+  for (const s of SCENARIO_EDITIONS.en.filter((c) => isEnabled(c.id))) {
     test(`${s.caseNumber} ${s.title} can be solved perfectly for Gold in English`, async ({ page }) => {
       await newPlayer(page);
       await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');

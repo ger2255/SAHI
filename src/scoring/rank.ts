@@ -31,7 +31,7 @@ export function rankFor(s: SaveData): Rank {
 
 /** Fictional bureau leaderboard; the player is inserted by total score. */
 export const RIVALS = () => ([
-  { name: L('הסוכן אוקאפור', 'Agent Okafor'), score: 4100 },
+  { name: L('הסוכן אוקאפור', 'Agent Okafor'), score: 3600 },
   { name: L('הסוכנת לינדקוויסט', 'Agent Lindqvist'), score: 3350 },
   { name: L('הסוכן מורו', 'Agent Moreau'), score: 2600 },
   { name: L('הסוכנת טנקה', 'Agent Tanaka'), score: 1800 },

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { SCENARIO_EDITIONS } from '../../src/scenarios';
+import { SCENARIO_EDITIONS, isEnabled } from '../../src/scenarios';
 
-const SCENARIOS = SCENARIO_EDITIONS.he;
+const SCENARIOS = SCENARIO_EDITIONS.he.filter((s) => isEnabled(s.id));
 const byId = (id: string) => SCENARIOS.find((s) => s.id === id)!;
 import { maxScore } from '../../src/scoring/score';
 import { newPlayer, noHorizontalOverflow, openModule, playCase, setTestLang, solveTask } from './helpers';
@@ -77,27 +77,27 @@ test.describe('scenarios', () => {
 });
 
 test('mistakes, hints and reveals reduce the score', async ({ page }) => {
-  const s = byId('tokyo-photo');
+  const s = byId('ben-gurion-digital-mission');
   await newPlayer(page);
   await page.getByRole('button', { name: /בחירת משימה/ }).click();
   await page.locator('.mission', { hasText: s.title }).getByRole('button').click();
   await page.getByRole('button', { name: /תחילת החקירה/ }).click();
   await openModule(page, 'analysis');
-  const card = page.locator('#task-building');
+  const card = page.locator('#task-who');
   // Wrong answer twice, then reveal.
-  await card.getByRole('button', { name: /מייג׳י/ }).click();
+  await card.getByRole('button', { name: /נבחר לנשיא/ }).click();
   await card.getByRole('button', { name: /בדיקת התשובה/ }).click();
-  await expect(card.getByText('לא בדיוק.')).toBeVisible();
-  await card.getByRole('button', { name: /קיומיזו/ }).click();
+  await expect(card.getByText(/לא בדיוק\./)).toBeVisible();
+  await card.getByRole('button', { name: /כתב לבדו/ }).click();
   await card.getByRole('button', { name: /בדיקת התשובה/ }).click();
   await card.getByRole('button', { name: /חשיפת התשובה/ }).click();
   await page.getByRole('button', { name: 'חשיפה', exact: true }).click();
   await expect(card.getByText(/^התשובה נחשפה\./)).toBeVisible();
   // Use a hint on the next task, then solve it.
-  const flags = page.locator('#task-exifflags');
+  const flags = page.locator('#task-exif');
   await flags.getByRole('button', { name: /רמז/ }).click();
   await expect(flags.getByText(/רמז 1:/)).toBeVisible();
-  await solveTask(page, s.tasks.find((t) => t.id === 'exifflags')!);
+  await solveTask(page, s.tasks.find((t) => t.id === 'exif')!);
   await expect(flags.getByText('+35 נק׳')).toBeVisible();
 });
 
@@ -118,18 +118,36 @@ test('progress is saved, restored after reload, and reset clears it', async ({ p
   await expect(page.getByRole('button', { name: /המשך חקירה/ })).toBeDisabled();
 });
 
+test('disabled cases are gone, and a save left inside one still opens', async ({ page }) => {
+  await newPlayer(page);
+  await page.waitForTimeout(400);
+  const save = await page.evaluate(() => {
+    const d = JSON.parse(localStorage['digital-detective.save']);
+    d.currentMission = 'tokyo-photo';
+    d.sessions['tokyo-photo'] = { scenarioId: 'tokyo-photo', startedAt: 0, elapsedMs: 0, tasks: {}, relevant: [], viewed: [], hotspots: [], boardLinks: [], submitted: false };
+    return JSON.stringify(d);
+  });
+  await page.addInitScript((s) => localStorage.setItem('digital-detective.save', s), save);
+  await page.reload();
+  await page.getByRole('button', { name: /המשך חקירה/ }).click();
+  await expect(page.getByText('פרופיל החוקר')).toBeVisible();
+  await page.getByRole('button', { name: /בחירת משימה/ }).click();
+  await expect(page.locator('.mission')).toHaveCount(4);
+  await expect(page.getByText(/DD-204[14]/)).toHaveCount(0);
+});
+
 test('an in-progress case resumes with its answers @mobile', async ({ page }) => {
-  const s = byId('tokyo-photo');
+  const s = byId('ben-gurion-digital-mission');
   await newPlayer(page);
   await page.getByRole('button', { name: /בחירת משימה/ }).click();
   await page.locator('.mission', { hasText: s.title }).getByRole('button').click();
   await page.getByRole('button', { name: /תחילת החקירה/ }).click();
   await openModule(page, 'analysis');
-  await solveTask(page, s.tasks.find((t) => t.id === 'building')!);
+  await solveTask(page, s.tasks.find((t) => t.id === 'who')!);
   await page.reload();
   await page.getByRole('button', { name: /המשך חקירה/ }).click();
   await openModule(page, 'analysis');
-  await expect(page.locator('#task-building').getByText(/^נפתר\./)).toBeVisible();
+  await expect(page.locator('#task-who').getByText(/^נפתר\./)).toBeVisible();
   await noHorizontalOverflow(page, 'resumed workstation');
 });
 
@@ -172,7 +190,7 @@ test('World Explorer mission can be completed @mobile', async ({ page }) => {
 test('mobile: a full case can be solved on a phone @mobile', async ({ page }) => {
   await newPlayer(page);
   await page.getByRole('button', { name: /בחירת משימה/ }).click();
-  await playCase(page, byId('digital-identity'));
+  await playCase(page, byId('world-heritage'));
   await expect(page.getByText('המסקנה אושרה.')).toBeVisible();
   await noHorizontalOverflow(page, 'results');
 });

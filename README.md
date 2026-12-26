@@ -4,7 +4,7 @@
 
 **BEN-GURION – DIGITAL TIME MISSION**: מהדורת בית הספר בן-גוריון של משחק החקירות ״בלש דיגיטלי״.
 
-משחק דפדפן לתלמידי בית ספר יסודי בגילאי 8–13. התלמידים עוברים שבע תחנות, בודקים ראיות, פותרים משימות, מגישים דוח ומקבלים תעודה להדפסה. המשחק פועל בעברית ובאנגלית, במחשב, בטאבלט ובטלפון, וגם בלי חיבור לאינטרנט אחרי הביקור הראשון. שאר חמש החקירות של ״בלש דיגיטלי״ נשארו זמינות.
+משחק דפדפן לתלמידי בית ספר יסודי בגילאי 8–13. התלמידים עוברים שבע תחנות, בודקים ראיות, פותרים משימות, מגישים דוח ומקבלים תעודה להדפסה. המשחק פועל בעברית ובאנגלית, במחשב, בטאבלט ובטלפון, וגם בלי חיבור לאינטרנט אחרי הביקור הראשון. שלוש חקירות נוספות של ״בלש דיגיטלי״ זמינות גם הן. התיקים DD-2041 ו-DD-2044 מושבתים; כדי להחזיר אותם, מוחקים את המזהה שלהם מ-`DISABLED` בקובץ `src/scenarios/index.ts`.
 
 ## התקנה והרצה
 
@@ -93,7 +93,7 @@ The game is bilingual: **Hebrew** (the default, right-to-left) and **English** (
 
 ## Features
 
-- **Six complete investigations**, each with a story, objectives, 6–9 evidence items, interactive tasks, hints, a final report and scoring:
+- **Six complete investigations** (four enabled; DD-2041 and DD-2044 are switched off through `DISABLED` in `src/scenarios/index.ts`), each with a story, objectives, 6–9 evidence items, interactive tasks, hints, a final report and scoring:
   0. **BG-1948 The Digital Journey to the Founding of Israel**: the Ben-Gurion School mission, described in Hebrew above.
   1. **DD-2041 The Missing Photograph** (Tokyo): EXIF forensics, landmark identification, map pin and timestamp analysis.
   2. **DD-2042 The European Mystery** (Prague): photo-to-city matching, coordinates and route reconstruction.
@@ -105,7 +105,7 @@ The game is bilingual: **Hebrew** (the default, right-to-left) and **English** (
 - **Interactive world map** (d3-geo, Natural Earth data bundled offline): zoom, pan, select countries, drop pins, enter coordinates.
 - **World Explorer**: randomised field missions on six continents.
 - **Scoring**: identification 100, geography 50, evidence analysis 50, timeline 100, reasoning 100 and conclusion 200 points, plus an evidence-selection score and a time bonus. Penalties apply for wrong answers, hints and repeated failures. Each case earns a Bronze, Silver or Gold grade. Detective levels and a bureau ranking track overall progress.
-- **16 achievements**, a statistics screen, replayable cases with best scores kept, and autosave to `localStorage`.
+- **16 achievements** (15 while DD-2041 and DD-2044 are off), a statistics screen, replayable cases with best scores kept, and autosave to `localStorage`.
 - **Sound and music**: synthesised with the Web Audio API (no audio files), with on/off toggles.
 - **Accessibility**: reduced motion and large text options, keyboard shortcuts, and list-based alternatives to the canvas and map interactions.
 

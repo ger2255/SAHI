@@ -5,6 +5,7 @@ import { useGame } from '../game/GameContext';
 import { ConfirmDialog, LanguageToggle } from '../components/ui';
 import { SchoolFooter, SchoolLogo } from '../components/School';
 import { GuideFace } from '../components/Guide';
+import { getScenario } from '../scenarios';
 import { countries } from '../map/geo';
 import { hasProgress } from '../storage/save';
 import { sound } from '../audio/sound';
@@ -59,7 +60,7 @@ export function TitleScreen() {
   const startNew = () => (progress ? setConfirm(true) : go('newgame'));
   const cont = () => {
     const cur = save.currentMission;
-    if (cur && save.sessions[cur] && !save.sessions[cur].submitted) beginCase(cur);
+    if (cur && getScenario(cur) && save.sessions[cur] && !save.sessions[cur].submitted) beginCase(cur);
     else go('dashboard');
   };
 
