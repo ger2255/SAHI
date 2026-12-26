@@ -6,7 +6,7 @@ import { newPlayer, noHorizontalOverflow, openModule, playCase, setTestLang, sol
 const ID = 'ben-gurion-digital-mission';
 const mission = SCENARIO_EDITIONS.he.find((s) => s.id === ID)!;
 const advanced = atLevel(mission, 'advanced');
-const FOOTER = ['נוצר בהוקרה וההערכה לצוותים החינוכיים של בית הספר על פועלם לחינוך הדור הבא של מדינת ישראל !', 'נוצר באמצעות Open AI ע"י גרשון רביד'];
+const FOOTER = ['נוצר בהוקרה וההערכה לצוותים החינוכיים של בית הספר על פועלם לחינוך הדור הבא של מדינת ישראל !', 'נוצר באמצעות Claude Code ע"י גרשון רביד'];
 
 async function branded(page: Page) {
   for (const line of FOOTER) await expect(page.locator('.school-footer').getByText(line, { exact: true })).toBeVisible();

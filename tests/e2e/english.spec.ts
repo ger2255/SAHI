@@ -3,7 +3,7 @@ import { SCENARIO_EDITIONS, isEnabled } from '../../src/scenarios';
 import { maxScore } from '../../src/scoring/score';
 import { newPlayer, noHorizontalOverflow, openModule, playCase, setTestLang, solveTask } from './helpers';
 
-const CREDIT_HE = 'נוצר באמצעות Open AI ע"י גרשון רביד';
+const CREDIT_HE = 'נוצר באמצעות Claude Code ע"י גרשון רביד';
 
 test.describe('language toggle', () => {
   test.beforeEach(() => setTestLang('he'));
